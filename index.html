@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wild Striker | Rugged Backend Expedition Journal</title>
+    <meta name="description" content="Nhật ký thám hiểm Backend của một Lập trình viên .NET mang dòng máu phượt thủ hoang dã, bụi bặm và rực cháy nhiệt huyết tuổi trẻ!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Custom Cursor (Rough Chalk Circle) -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <!-- Dirt & Splatter Overlays -->
+    <div class="grunge-overlay"></div>
+    <div class="mud-splatter t-right"></div>
+    <div class="mud-splatter b-left"></div>
+
+    <!-- Header / Camp Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="marker-text text-orange">WILD</span><span class="type-text">.NET</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#journal" class="nav-link">JOURNAL</a>
+                <a href="#stats" class="nav-link">TELEMETRY</a>
+                <a href="#skills" class="nav-link">SURVIVAL KIT</a>
+                <a href="#peaks" class="nav-link">CONQUERED PEAKS</a>
+                <a href="#register" class="nav-link">SUMMIT REGISTER</a>
+            </nav>
+            <div class="nav-cta">
+                <a href="#register" class="btn-rugged btn-sm">JOIN CLIMB</a>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+        <nav class="mobile-menu">
+            <a href="#journal" class="mobile-link">JOURNAL</a>
+            <a href="#stats" class="mobile-link">TELEMETRY</a>
+            <a href="#skills" class="mobile-link">SURVIVAL KIT</a>
+            <a href="#peaks" class="mobile-link">CONQUERED PEAKS</a>
+            <a href="#register" class="mobile-link btn-rugged">SUMMIT REGISTER</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section: Campfire Base -->
+    <section class="hero-section" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="journal-date">LOG ENTRY #001 // HIGH SIERRA CLIMB</div>
+                <h1 class="hero-title">
+                    BORN TO ROAM.<br>
+                    <span class="highlight-fire">WIRED TO CODE.</span>
+                </h1>
+                <p class="hero-subtitle font-journal">
+                    Tôi là một <strong>Lập trình viên Backend .NET mang tâm hồn hoang dã</strong>. Yêu thích các cung đường phượt bụi bặm, cắm trại đêm sâu trong rừng, tôi biến khát khao thám hiểm đó thành nhiệt huyết rực lửa để lập trình các hệ thống API vững chãi như núi đá và tối ưu hệ thống chịu tải cực hạn.
+                </p>
+                <div class="hero-actions">
+                    <a href="#register" class="btn-rugged btn-orange">DRAFT CAMP</a>
+                    <a href="#journal" class="btn-rugged btn-trans">READ JOURNAL</a>
+                </div>
+            </div>
+            <div class="hero-visual-wrapper">
+                <div class="wood-board-panel">
+                    <div class="tape-decor top-left"></div>
+                    <div class="tape-decor bottom-right"></div>
+                    <div class="board-screen">
+                        <img src="assets/wild-campfire.png" alt="Expedition Campfire Artwork" class="campfire-img">
+                        <div class="smoke-glow-overlay"></div>
+                    </div>
+                    <div class="board-footer">
+                        <span class="compass-deg">GPS LOCK // Fansipan Peak: 3,143m</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Distressed Marquee -->
+        <div class="distressed-marquee">
+            <div class="marquee-inner">
+                <span>C# STRIKER • CAMPFIRE DEVELOPER • OUTDOOR PATHFINDER • ASP.NET CORE ACCELERATION • WILD ARCHITECTURE • C# STRIKER • </span>
+                <span>C# STRIKER • CAMPFIRE DEVELOPER • OUTDOOR PATHFINDER • ASP.NET CORE ACCELERATION • WILD ARCHITECTURE • C# STRIKER • </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Torn Page Transition -->
+    <div class="torn-divider"></div>
+
+    <!-- Section 2: Journal Logs (Telemetry Stats) -->
+    <section class="journal-section" id="journal">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-tag">// FIELD RECORDINGS</div>
+                <h2 class="section-title">THE EXPEDITION LOGS</h2>
+                <p class="section-subtitle font-journal mx-auto">Nhật ký thám hiểm ghi nhận các chỉ số hiệu năng sinh tồn của hệ thống được kiểm định thực tế qua bão lửa.</p>
+            </div>
+
+            <div class="journal-grid">
+                <!-- Log 1 -->
+                <div class="journal-page-card" data-tilt>
+                    <div class="page-pin"></div>
+                    <div class="page-header">
+                        <span class="p-num">LOG 01 // LOAD TEST</span>
+                        <span class="p-date">MAY 24</span>
+                    </div>
+                    <h3 class="page-title">Sức Bền SLA</h3>
+                    <div class="page-stat font-marker"><span class="counter" data-target="99">0</span>.99%</div>
+                    <p class="page-desc font-journal">Kiến trúc .NET core dung lỗi tối đa. Đã chiến thắng trong các chiến dịch stress test chịu tải 10,000+ người dùng đồng thời không sập nguồn.</p>
+                </div>
+
+                <!-- Log 2 -->
+                <div class="journal-page-card" data-tilt>
+                    <div class="page-pin"></div>
+                    <div class="page-header">
+                        <span class="p-num">LOG 02 // LATENCY RUN</span>
+                        <span class="p-date">MAY 24</span>
+                    </div>
+                    <h3 class="page-title">Tốc Độ Di Chuyển</h3>
+                    <div class="page-stat font-marker text-orange"><span class="counter" data-target="15">0</span>ms</div>
+                    <p class="page-desc font-journal">Độ trễ trung bình siêu tốc đạt đỉnh nhờ kết hợp truy vấn cơ sở dữ liệu tối ưu và hệ thống cache đa tầng bằng bộ lưu trữ Redis.</p>
+                </div>
+
+                <!-- Log 3 -->
+                <div class="journal-page-card" data-tilt>
+                    <div class="page-pin"></div>
+                    <div class="page-header">
+                        <span class="p-num">LOG 03 // ALTITUDE</span>
+                        <span class="p-date">MAY 24</span>
+                    </div>
+                    <h3 class="page-title">Đỉnh Fansipan</h3>
+                    <div class="page-stat font-marker"><span class="counter" data-target="3143">0</span>m</div>
+                    <p class="page-desc font-journal">Tự mình chinh phục đỉnh cao nhất Đông Dương với balo nặng 15kg. Một bài test tuyệt đối về ý chí bền bỉ và khát khao tuổi trẻ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Torn Page Transition -->
+    <div class="torn-divider type-flipped"></div>
+
+    <!-- Section 3: Telemetry Stats Grid (Chalkboard style attributes) -->
+    <section class="stats-section" id="stats">
+        <div class="container">
+            <div class="chalkboard-panel">
+                <div class="chalk-header">
+                    <span class="chalk-badge">CAMPFIRE TELEMETRY UNIT</span>
+                    <h3 class="chalk-title">ENGINE STANDINGS</h3>
+                </div>
+                
+                <div class="chalk-grid">
+                    <div class="chalk-item">
+                        <span class="chalk-val font-marker">12K+</span>
+                        <span class="chalk-label">RPS CAPACITY</span>
+                    </div>
+                    <div class="chalk-item">
+                        <span class="chalk-val font-marker">&lt;30ms</span>
+                        <span class="chalk-label">QUERY TIME</span>
+                    </div>
+                    <div class="chalk-item">
+                        <span class="chalk-val font-marker">Docker</span>
+                        <span class="chalk-label">DEPLOY SYSTEM</span>
+                    </div>
+                    <div class="chalk-item">
+                        <span class="chalk-val font-marker">0-Error</span>
+                        <span class="chalk-label">SENTRY ALARM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Survival Pack (Skills) -->
+    <section class="skills-section" id="skills">
+        <div class="container">
+            <div class="skills-wrapper">
+                <div class="skills-left">
+                    <div class="section-tag">// BACKPACK WEIGHT</div>
+                    <h2 class="section-title">THE SURVIVAL PACK</h2>
+                    <p class="skills-intro font-journal">
+                        Hành trang đi phượt được sắp xếp gọn gàng. Mỗi kỹ năng lập trình là một thiết bị dã ngoại thô sơ nhưng cực kỳ bền bỉ giúp dự án vượt qua mọi giông bão.
+                    </p>
+                    <div class="stamina-indicator">
+                        <h4 class="stamina-heading">ATHLETIC STAMINA EVALUATION</h4>
+                        <div class="stamina-grid">
+                            <div class="stamina-circle-item">
+                                <svg viewBox="0 0 36 36" class="stamina-chart orange">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" stroke-dasharray="98, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage font-marker">98</text>
+                                </svg>
+                                <span class="stamina-label">ENDURANCE</span>
+                            </div>
+                            <div class="stamina-circle-item">
+                                <svg viewBox="0 0 36 36" class="stamina-chart khaki">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" stroke-dasharray="95, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="20.35" class="percentage font-marker">95</text>
+                                </svg>
+                                <span class="stamina-label">NAVIGATION</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-list">
+                    <!-- Skill 1 -->
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span class="skill-name font-journal">C# & .NET Core (ASP.NET, EF Core) // [RÌU PHÁ ĐÁ]</span>
+                            <span class="skill-val font-marker text-orange">96%</span>
+                        </div>
+                        <div class="bar-outer">
+                            <div class="bar-inner bg-orange" style="width: 0%" data-width="96%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span class="skill-name font-journal">Kiến Trúc Hệ Thống (Clean Architecture, CQRS) // [DÂY ĐEO AN TOÀN]</span>
+                            <span class="skill-val font-marker text-khaki">92%</span>
+                        </div>
+                        <div class="bar-outer">
+                            <div class="bar-inner bg-khaki" style="width: 0%" data-width="92%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span class="skill-name font-journal">Databases & Caching (SQL, Postgres, Redis) // [BÌNH NƯỚC SINH TỒN]</span>
+                            <span class="skill-val font-marker text-orange">94%</span>
+                        </div>
+                        <div class="bar-outer">
+                            <div class="bar-inner bg-orange" style="width: 0%" data-width="94%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span class="skill-name font-journal">Message Brokers (RabbitMQ, Kafka, Event-driven) // [LA BÀN ĐỊNH HƯỚNG]</span>
+                            <span class="skill-val font-marker text-khaki">88%</span>
+                        </div>
+                        <div class="bar-outer">
+                            <div class="bar-inner bg-khaki" style="width: 0%" data-width="88%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="skill-item">
+                        <div class="skill-meta">
+                            <span class="skill-name font-journal">Cloud & DevOps (Docker, CI/CD, Azure, AWS) // [LỀU DÃ NGOẠI]</span>
+                            <span class="skill-val font-marker text-orange">85%</span>
+                        </div>
+                        <div class="bar-outer">
+                            <div class="bar-inner bg-orange" style="width: 0%" data-width="85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Torn Page Transition -->
+    <div class="torn-divider"></div>
+
+    <!-- Section 5: Conquered Peaks (Portfolio Projects) -->
+    <section class="peaks-section" id="peaks">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <div class="section-tag">// EXPEDITIONS CONQUERED</div>
+                    <h2 class="section-title">CONQUERED PEAKS</h2>
+                </div>
+                <div class="medal-tag font-marker">
+                    MISSION STATUS: SUMMIT REACHED
+                </div>
+            </div>
+
+            <div class="peaks-grid">
+                <!-- Peak 1 -->
+                <div class="peak-board-card" data-tilt>
+                    <div class="card-tape"></div>
+                    <div class="card-location">PEAK 01 // HIGH ALTITUDE</div>
+                    <h3 class="card-title font-marker">HYPERCHARGE Payment API</h3>
+                    <p class="card-desc font-journal">Cổng thanh toán điện tử phân tán xử lý hàng ngàn giao dịch đồng thời qua RabbitMQ, tối ưu hóa triệt để deadlock dữ liệu.</p>
+                    <div class="card-footer font-journal">
+                        <strong>EXPEDITION RECORD:</strong> 12,000+ RPS // Latency &lt; 15ms.
+                    </div>
+                </div>
+
+                <!-- Peak 2 -->
+                <div class="peak-board-card" data-tilt>
+                    <div class="card-tape"></div>
+                    <div class="card-location">PEAK 02 // DISTRIBUTED</div>
+                    <h3 class="card-title font-marker">TITAN E-Commerce Gateway</h3>
+                    <p class="card-desc font-journal">Kiến trúc Microservices giao tiếp nội bộ gRPC siêu tốc. Thiết lập hệ thống container Docker tự co giãn trên Kubernetes.</p>
+                    <div class="card-footer font-journal">
+                        <strong>EXPEDITION RECORD:</strong> Uptime SLA 99.95% // Không downtime.
+                    </div>
+                </div>
+
+                <!-- Peak 3 -->
+                <div class="peak-board-card" data-tilt>
+                    <div class="card-tape"></div>
+                    <div class="card-location">PEAK 03 // MONITORING</div>
+                    <h3 class="card-title font-marker">CORE Telemetry Worker</h3>
+                    <p class="card-desc font-journal">Worker Service chạy ngầm quét logs hệ thống thời gian thực, lưu trữ Elasticsearch và tự động đẩy tín hiệu cảnh báo.</p>
+                    <div class="card-footer font-journal">
+                        <strong>EXPEDITION RECORD:</strong> Giảm thiểu 60% thời gian phát hiện lỗi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Torn Page Transition -->
+    <div class="torn-divider type-flipped"></div>
+
+    <!-- Section 6: Summit Register Form (Contact Form) -->
+    <section class="register-section" id="register">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-tag">// EXPEDITION REGISTER</div>
+                <h2 class="section-title">SUMMIT LOGBOOK REGISTER</h2>
+                <p class="section-subtitle font-journal mx-auto">Bạn có muốn hợp tác cùng tôi thám hiểm các đỉnh cao công nghệ mới? Hãy điền thông tin và ký tên vào cuốn sổ lưu niệm tại đỉnh núi ngay dưới đây!</p>
+            </div>
+
+            <div class="register-card">
+                <div class="card-staple"></div>
+                <div class="register-card-header">
+                    <h3 class="font-marker">SUMMIT RECORD SHEET</h3>
+                    <p class="font-journal">Bản đăng ký tuyển dụng và ký kết chuyển nhượng dịch vụ thám hiểm Backend</p>
+                </div>
+
+                <form class="register-form" id="registerForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="clbName">CÂU LẠC BỘ / DOANH NGHIỆP CỦA BẠN</label>
+                            <input type="text" id="clbName" required placeholder="Nhập tên doanh nghiệp/CLB của bạn...">
+                        </div>
+                        <div class="form-group">
+                            <label for="repName">NGƯỜI ĐẠI DIỆN ĐOÀN KÝ KẾT</label>
+                            <input type="text" id="repName" required placeholder="Nhập tên của bạn...">
+                        </div>
+                        <div class="form-group">
+                            <label for="repEmail">ĐỊA CHỈ EMAIL THÔNG QUAN</label>
+                            <input type="email" id="repEmail" required placeholder="hlv@cau-lac-bo-cua-ban.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="budgetOffer">NGÂN SÁCH/MỨC LƯƠNG ĐỀ XUẤT (USD/VND)</label>
+                            <input type="text" id="budgetOffer" placeholder="Ví dụ: 3500 USD / Tháng">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="objectives">CHI TIẾT DỰ ÁN (MÔ TẢ CÔNG VIỆC & THỬ THÁCH HỆ THỐNG)</label>
+                        <textarea id="objectives" rows="4" required placeholder="Nêu rõ mục tiêu dự án, yêu cầu kỹ thuật và deadline của câu lạc bộ..."></textarea>
+                    </div>
+
+                    <!-- Digital Signature board -->
+                    <div class="signature-box-wrapper">
+                        <label>VẼ CHỮ KÝ PHÊ DUYỆT ĐƠN HỢP TÁC (ĐỂ ĐÓNG DẤU SÁP ĐỎ LÊN SỔ LƯU BÚT)</label>
+                        <div class="signature-container">
+                            <canvas id="signaturePad" width="600" height="150"></canvas>
+                            <button type="button" class="btn-clear-sig" id="clearSignature">CLEAR</button>
+                        </div>
+                    </div>
+
+                    <div class="contract-terms font-journal">
+                        <p>Bằng việc ký tên và nhấn nút "SUBMIT REGISTER SHEET", bạn xác định gửi đề xuất tuyển dụng chính thức đến ban liên lạc của WILD.NET. Chúng tôi sẽ phản hồi trong vòng 24 giờ để hoàn thiện thủ tục chuyển nhượng.</p>
+                    </div>
+
+                    <div class="contract-footer-actions">
+                        <button type="submit" class="btn-rugged btn-orange btn-block" id="submitBtn">
+                            <span>SIGN & SUBMIT SUMMIT REGISTER</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Celebration Modal -->
+                <div class="celebration-overlay" id="celebrationOverlay">
+                    <div class="celebration-card">
+                        <div class="celebration-icon">
+                            <svg viewBox="0 0 24 24" width="80" height="80" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="fire-glow-svg"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <h4 class="celebration-title font-marker">EXPEDITION REGISTER APPROVED!</h4>
+                        <p class="celebration-text font-journal">Thành công! Đơn thám hiểm của bạn đã được lưu sổ thám hiểm đỉnh núi chính thức. Balo đã khoác vai, la bàn đã định hướng. Chúng ta sẽ cùng nhau bứt phá đỉnh cao phần mềm!</p>
+                        <p class="celebration-quote">"Leo núi bụi bặm, Lập trình ngoan cường."</p>
+                        <button type="button" class="btn-rugged" id="closeCelebration">QUAY LẠI TRẠM DỪNG CHÂN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer font-journal">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="marker-text text-orange">WILD</span><span class="type-text">.NET</span>
+                </a>
+                <p>Khát vọng tuổi trẻ bứt phá giới hạn. Thiết kế hạ tầng dữ liệu bền vững chống chịu mọi áp lực của cung đường.</p>
+            </div>
+            <div class="footer-links-group">
+                <div class="footer-col">
+                    <span class="col-title">EXPEDITION ENTRIES</span>
+                    <a href="#journal">THE LOGS</a>
+                    <a href="#skills">SURVIVAL KIT</a>
+                    <a href="#peaks">CONQUERED PEAKS</a>
+                </div>
+                <div class="footer-col">
+                    <span class="col-title">BEACON CHANNELS</span>
+                    <a href="https://github.com" target="_blank">GITHUB</a>
+                    <a href="https://linkedin.com" target="_blank">LINKEDIN</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 WILD.NET. WRITTEN IN THE WILD WITH FIERY PASSION.</p>
+                <div class="status-gps">CAMPFIRE SIGNAL: <span class="status-pulse"></span> LOCKED ON SUMMIT 100%</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Link JS -->
+    <script src="script.js"></script>
+</body>
+</html>

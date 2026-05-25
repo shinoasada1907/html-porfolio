@@ -1,0 +1,1399 @@
+/* ==========================================================================
+   DESIGN SYSTEM - WILD CAMPFIRE EXPEDITION (RUGGED FIELD NOTES JOURNAL)
+   ========================================================================== */
+
+/* 1. Global Custom Properties */
+:root {
+    /* Rugged Campfire Earthy Colors */
+    --color-bg-mud: #12100E;          /* Dark charcoal soil background */
+    --color-bg-ash: #1A1714;          /* Campfire ash gray panel */
+    --color-bg-paper: #F3ECE0;        /* Distressed cream journal paper sheet */
+    --color-bg-paper-dark: #E4D8C4;   /* Weathered paper hover sheet */
+    
+    --camp-fire-orange: #FF4D00;      /* Campfire burning orange - raw heat */
+    --camp-fire-glow: rgba(255, 77, 0, 0.45);
+    --camp-fire-trans: rgba(255, 77, 0, 0.08);
+    
+    --trail-khaki: #CFBFA3;           /* Dirt sand khaki accent */
+    --trail-khaki-trans: rgba(207, 191, 163, 0.12);
+    
+    --typewriter-ink: #2C2825;        /* Distressed typewriter carbon black ink */
+    --titanium-white: #FCFAF6;
+    --titanium-gray: #8F8880;
+    --titanium-dark: #3E3832;
+    
+    /* Typography Pairing */
+    --font-hand: 'Permanent Marker', cursive; /* Fiery mark handwritten headers */
+    --font-type: 'Special Elite', system-ui;  /* Distressed field notes typewriter */
+    --font-code: 'Courier Prime', monospace;  /* Standard monospace developer feel */
+    
+    /* Aesthetic settings */
+    --border-rugged: 2px solid var(--titanium-dark);
+    --border-marker: 3px solid var(--camp-fire-orange);
+    --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-elastic: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 2. Base Reset & Aesthetics */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg-mud);
+    color: var(--titanium-white);
+    font-family: var(--font-code);
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Rugged Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-bg-mud);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--titanium-dark);
+    border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--camp-fire-orange);
+}
+
+/* 3. Decorative Wilderness Textures */
+.grunge-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 250px 250px;
+    background-image: 
+        radial-gradient(circle at center, transparent 0%, rgba(18,16,14,0.3) 100%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.005), rgba(255,255,255,0.005) 1px, transparent 1px, transparent 2px);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Warm campfire fire glows */
+.mud-splatter {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 77, 0, 0.08) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mud-splatter.t-right { top: 10%; right: -10%; }
+.mud-splatter.b-left { top: 60%; left: -10%; }
+
+/* Custom cursor trail (Sketched rough chalk look) */
+.custom-cursor {
+    width: 36px;
+    height: 36px;
+    border: 2px dashed var(--camp-fire-orange);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: width 0.2s, height 0.2s, border-color 0.2s, border-style 0.2s;
+    display: none;
+    animation: spinCursor 10s infinite linear;
+}
+
+@keyframes spinCursor {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.custom-cursor-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--trail-khaki);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .custom-cursor, .custom-cursor-dot {
+        display: block;
+    }
+    body, a, button, input, select, textarea {
+        cursor: none;
+    }
+}
+
+/* Global utility classes */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.mx-auto {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
+.font-journal {
+    font-family: var(--font-type) !important;
+}
+
+.font-marker {
+    font-family: var(--font-hand) !important;
+}
+
+.text-orange { color: var(--camp-fire-orange) !important; }
+.text-khaki { color: var(--trail-khaki) !important; }
+
+.highlight-fire {
+    color: var(--camp-fire-orange);
+    text-shadow: 0 0 10px var(--camp-fire-glow);
+}
+
+.journal-date {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: var(--trail-khaki-trans);
+    border: 1px dashed rgba(207, 191, 163, 0.3);
+    color: var(--trail-khaki);
+    font-family: var(--font-hand);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+}
+
+/* Buttons (Distressed/Rugged design) */
+.btn-rugged {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    background-color: transparent;
+    color: var(--titanium-white);
+    font-family: var(--font-hand);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 2px solid var(--titanium-white);
+    position: relative;
+    transition: var(--transition-elastic);
+}
+
+.btn-rugged:hover {
+    transform: scale(1.05) rotate(-1deg);
+    border-color: var(--camp-fire-orange);
+    color: var(--camp-fire-orange);
+    box-shadow: 0 0 15px var(--camp-fire-glow);
+}
+
+.btn-orange {
+    background-color: var(--camp-fire-orange);
+    color: var(--color-bg-mud) !important;
+    border-color: var(--camp-fire-orange);
+    box-shadow: 0 0 15px var(--camp-fire-glow);
+}
+
+.btn-orange:hover {
+    color: var(--camp-fire-orange) !important;
+    background-color: transparent;
+}
+
+.btn-sm {
+    padding: 8px 20px !important;
+    font-size: 0.75rem !important;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* Section elements */
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-tag {
+    font-family: var(--font-hand);
+    font-size: 0.9rem;
+    color: var(--trail-khaki);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-family: var(--font-hand);
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--titanium-white);
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    color: var(--titanium-gray);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-top: 16px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* TORN PAPER DIVIDERS (WOW EFFECT) */
+.torn-divider {
+    height: 35px;
+    background-color: var(--color-bg-mud);
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin: 40px 0;
+    clip-path: polygon(0% 0%, 5% 40%, 10% 10%, 15% 55%, 20% 15%, 25% 65%, 30% 20%, 35% 80%, 40% 30%, 45% 75%, 50% 25%, 55% 65%, 60% 15%, 65% 55%, 70% 25%, 75% 85%, 80% 35%, 85% 70%, 90% 10%, 95% 50%, 100% 0%, 100% 100%, 0% 100%);
+    border-top: 2px solid var(--titanium-dark);
+}
+
+.torn-divider.type-flipped {
+    transform: scaleY(-1);
+    margin: 20px 0;
+}
+
+/* 4. Header / Navigation */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(18, 16, 14, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px dashed var(--titanium-dark);
+}
+
+.header-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 1.6rem;
+    font-weight: 800;
+    transform: skewX(-5deg);
+}
+
+.marker-text {
+    font-family: var(--font-hand);
+}
+
+.type-text {
+    font-family: var(--font-type);
+    color: var(--titanium-white);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-link {
+    color: var(--titanium-gray);
+    font-family: var(--font-type);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: var(--transition-smooth);
+    position: relative;
+    padding: 6px 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--camp-fire-orange);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--titanium-white);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.mobile-toggle .bar {
+    width: 100%;
+    height: 2px;
+    background-color: var(--titanium-white);
+    transition: var(--transition-smooth);
+}
+
+/* Mobile Active Toggle */
+.mobile-toggle.active .bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+.mobile-toggle.active .bar:nth-child(2) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile Nav Overlay */
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-bg-mud);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.mobile-nav-overlay.active {
+    left: 0;
+}
+
+.mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    text-align: center;
+    width: 80%;
+}
+
+.mobile-link {
+    color: var(--titanium-gray);
+    font-family: var(--font-hand);
+    font-size: 2rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.mobile-link:hover {
+    color: var(--camp-fire-orange);
+}
+
+@media (max-width: 900px) {
+    .nav-menu, .nav-cta {
+        display: none;
+    }
+    .mobile-toggle {
+        display: flex;
+    }
+}
+
+/* 5. Hero Section */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding-top: 140px;
+    padding-bottom: 60px;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    flex-grow: 1;
+}
+
+@media (max-width: 900px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 20px;
+    }
+}
+
+.hero-title {
+    font-family: var(--font-hand);
+    font-size: 4.8rem;
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--titanium-gray);
+    margin-bottom: 40px;
+    max-width: 580px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+@media (max-width: 900px) {
+    .hero-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-actions {
+        flex-direction: column;
+    }
+}
+
+/* Rugged wood board panel visual */
+.hero-visual-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wood-board-panel {
+    position: relative;
+    width: 320px;
+    background-color: var(--color-bg-ash);
+    border: var(--border-rugged);
+    padding: 16px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+    transition: var(--transition-smooth);
+}
+
+.wood-board-panel:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    border-color: var(--camp-fire-orange);
+    box-shadow: 0 25px 50px var(--camp-fire-trans);
+}
+
+/* Realistic tape decor on card */
+.tape-decor {
+    position: absolute;
+    width: 90px;
+    height: 30px;
+    background-color: rgba(213, 199, 172, 0.25);
+    border: 1px dashed rgba(207, 191, 163, 0.4);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 5;
+}
+
+.tape-decor.top-left {
+    top: -10px;
+    left: -20px;
+    transform: rotate(-30deg);
+}
+
+.tape-decor.bottom-right {
+    bottom: -10px;
+    right: -20px;
+    transform: rotate(-25deg);
+}
+
+.board-screen {
+    width: 100%;
+    height: 380px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.campfire-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(10%) contrast(115%);
+    transition: var(--transition-smooth);
+}
+
+.wood-board-panel:hover .campfire-img {
+    transform: scale(1.05);
+    filter: grayscale(0%) contrast(120%);
+}
+
+.smoke-glow-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, var(--color-bg-ash) 0%, transparent 60%);
+}
+
+.board-footer {
+    position: relative;
+    z-index: 3;
+    background-color: rgba(18, 16, 14, 0.95);
+    border: 1px dashed var(--titanium-dark);
+    padding: 12px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.compass-deg {
+    font-family: var(--font-code);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--trail-khaki);
+}
+
+/* Distressed rolling marquee */
+.distressed-marquee {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    background-color: var(--color-bg-ash);
+    border-top: var(--border-rugged);
+    border-bottom: var(--border-rugged);
+    padding: 16px 0;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.marquee-inner {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+}
+
+.marquee-inner span {
+    font-family: var(--font-hand);
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.05em;
+    padding-right: 50px;
+}
+
+@keyframes marquee {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* 6. Section 2: Journal Logs (Stats) */
+.journal-section {
+    padding: 100px 0;
+    background-color: var(--color-bg-mud);
+    position: relative;
+    z-index: 2;
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+@media (max-width: 900px) {
+    .journal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Distressed ripped paper sheet style cards */
+.journal-page-card {
+    background-color: var(--color-bg-paper);
+    color: var(--typewriter-ink);
+    padding: 40px 30px;
+    border-top: 15px solid var(--titanium-dark);
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transition: var(--transition-smooth);
+}
+
+.journal-page-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    background-color: var(--color-bg-paper-dark);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+}
+
+.page-pin {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background-color: #A6192E; /* Red pushpin */
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.page-pin::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 6px;
+    width: 2px;
+    height: 10px;
+    background-color: #888;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--titanium-dark);
+    border-bottom: 1px dashed rgba(0,0,0,0.15);
+    padding-bottom: 10px;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    font-family: var(--font-type);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.page-stat {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.page-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* 7. Chalkboard Stats Grid Panel */
+.stats-section {
+    padding: 80px 0;
+    background-color: var(--color-bg-mud);
+    position: relative;
+    z-index: 2;
+}
+
+.chalkboard-panel {
+    background-color: #1E231D; /* Deep dark slate chalkboard green */
+    border: 6px double var(--titanium-dark);
+    padding: 40px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 15px 35px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.chalk-header {
+    border-bottom: 1px dashed rgba(255,255,255,0.15);
+    padding-bottom: 16px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.chalk-badge {
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--trail-khaki);
+    letter-spacing: 0.05em;
+}
+
+.chalk-title {
+    font-family: var(--font-hand);
+    font-size: 2rem;
+    color: var(--titanium-white);
+    margin-top: 6px;
+}
+
+.chalk-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .chalk-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .chalk-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chalk-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.chalk-val {
+    font-size: 2.8rem;
+    color: rgba(255,255,255,0.85);
+    text-shadow: 0 0 10px rgba(255,255,255,0.1);
+    line-height: 1;
+}
+
+.chalk-item:nth-child(even) .chalk-val {
+    color: var(--camp-fire-orange);
+    text-shadow: 0 0 10px var(--camp-fire-glow);
+}
+
+.chalk-label {
+    font-family: var(--font-type);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--trail-khaki);
+    margin-top: 10px;
+}
+
+/* 8. Backpack Survival pack (Skills) */
+.skills-section {
+    padding: 100px 0;
+    background-color: var(--color-bg-mud);
+    position: relative;
+    z-index: 2;
+}
+
+.skills-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .skills-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.skills-intro {
+    font-size: 1.1rem;
+    color: var(--titanium-gray);
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* Stamina circle indicators */
+.stamina-indicator {
+    background-color: var(--color-bg-ash);
+    border: var(--border-rugged);
+    padding: 30px;
+}
+
+.stamina-heading {
+    font-family: var(--font-hand);
+    font-size: 0.95rem;
+    color: var(--titanium-gray);
+    border-left: 3px solid var(--camp-fire-orange);
+    padding-left: 10px;
+    margin-bottom: 24px;
+}
+
+.stamina-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.stamina-circle-item {
+    text-align: center;
+}
+
+.stamina-chart {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.02);
+    stroke-width: 3.2;
+}
+
+.circle {
+    fill: none;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    transition: stroke-dasharray 1.5s ease-in-out;
+}
+
+.stamina-chart.orange .circle {
+    stroke: var(--camp-fire-orange);
+    filter: drop-shadow(0 0 4px var(--camp-fire-glow));
+}
+
+.stamina-chart.khaki .circle {
+    stroke: var(--trail-khaki);
+}
+
+.percentage {
+    fill: var(--titanium-white);
+    font-size: 0.58em;
+    text-anchor: middle;
+}
+
+.stamina-label {
+    display: block;
+    font-family: var(--font-hand);
+    font-size: 0.72rem;
+    color: var(--titanium-white);
+}
+
+/* Sketched rough charcoal progress bars */
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.skill-item {
+    width: 100%;
+}
+
+.skill-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.bar-outer {
+    width: 100%;
+    height: 8px;
+    background-color: var(--color-bg-ash);
+    border: 1px dashed var(--titanium-dark);
+    overflow: hidden;
+    position: relative;
+}
+
+.bar-inner {
+    height: 100%;
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bg-orange {
+    background: linear-gradient(90deg, #aa0000, var(--camp-fire-orange));
+    box-shadow: 0 0 10px var(--camp-fire-glow);
+}
+
+.bg-khaki {
+    background: linear-gradient(90deg, #6c604d, var(--trail-khaki));
+}
+
+/* 9. Conquered Peaks (Distressed travel papers pinned on board) */
+.peaks-section {
+    padding: 100px 0;
+    background-color: var(--color-bg-mud);
+    position: relative;
+    z-index: 2;
+}
+
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+    .section-header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
+
+.medal-tag {
+    font-size: 0.8rem;
+    color: var(--camp-fire-orange);
+    border: 1px dashed var(--camp-fire-orange);
+    padding: 6px 12px;
+}
+
+.peaks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+@media (max-width: 900px) {
+    .peaks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .peaks-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Distressed pinned document cards */
+.peak-board-card {
+    background-color: var(--color-bg-paper);
+    color: var(--typewriter-ink);
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    transition: var(--transition-smooth);
+}
+
+.peak-board-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    background-color: var(--color-bg-paper-dark);
+}
+
+.card-tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 24px;
+    background-color: rgba(207, 191, 163, 0.35);
+    border: 1px dashed rgba(207, 191, 163, 0.5);
+    z-index: 3;
+}
+
+.card-location {
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--titanium-dark);
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgba(0,0,0,0.1);
+    padding-bottom: 8px;
+}
+
+.peak-board-card .card-title {
+    font-size: 1.35rem;
+    color: var(--color-bg-mud);
+    margin-bottom: 12px;
+}
+
+.peak-board-card .card-desc {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.peak-board-card .card-footer {
+    border-top: 1px dashed rgba(0,0,0,0.15);
+    padding-top: 12px;
+    font-size: 0.72rem;
+}
+
+/* 10. Summit Register logbook contact form */
+.register-section {
+    padding: 100px 0;
+    background-color: var(--color-bg-mud);
+    position: relative;
+    z-index: 2;
+}
+
+.register-card {
+    max-width: 750px;
+    margin: 0 auto;
+    background-color: var(--color-bg-paper);
+    color: var(--typewriter-ink);
+    padding: 48px;
+    position: relative;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 600px) {
+    .register-card {
+        padding: 24px;
+    }
+}
+
+.card-staple {
+    position: absolute;
+    top: -15px;
+    left: 40px;
+    width: 60px;
+    height: 30px;
+    border: 3px solid var(--titanium-dark);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+}
+
+.register-card-header {
+    border-bottom: 2px solid var(--titanium-dark);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.register-card-header h3 {
+    font-size: 2rem;
+}
+
+.register-card-header p {
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-family: var(--font-type);
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--color-bg-mud);
+}
+
+.form-group input, 
+.form-group textarea {
+    background-color: rgba(255,255,255,0.4);
+    border: 2px solid var(--titanium-dark);
+    color: var(--typewriter-ink);
+    padding: 14px;
+    font-family: var(--font-type);
+    font-size: 0.85rem;
+    transition: var(--transition-smooth);
+}
+
+.form-group input::placeholder, 
+.form-group textarea::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--camp-fire-orange);
+    background-color: #fff;
+}
+
+.signature-box-wrapper {
+    margin-bottom: 30px;
+}
+
+.signature-box-wrapper label {
+    display: block;
+    font-family: var(--font-type);
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--color-bg-mud);
+}
+
+.signature-container {
+    background-color: rgba(255,255,255,0.5);
+    border: 2px dashed var(--titanium-dark);
+    position: relative;
+    overflow: hidden;
+    height: 150px;
+}
+
+#signaturePad {
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+.btn-clear-sig {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background-color: transparent;
+    border: 1px solid var(--titanium-dark);
+    color: var(--titanium-dark);
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.btn-clear-sig:hover {
+    color: var(--camp-fire-orange);
+    border-color: var(--camp-fire-orange);
+}
+
+.contract-terms {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Celebration modal */
+.celebration-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(18, 16, 14, 0.98);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.celebration-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.celebration-card {
+    text-align: center;
+    max-width: 500px;
+    padding: 40px;
+    border: 2px solid var(--camp-fire-orange);
+    box-shadow: 0 0 30px var(--camp-fire-trans);
+    background-color: var(--color-bg-mud);
+    color: var(--titanium-white);
+}
+
+.celebration-icon {
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+.fire-glow-svg {
+    color: var(--camp-fire-orange);
+    filter: drop-shadow(0 0 15px var(--camp-fire-orange));
+    animation: flicker 2s infinite ease-in-out;
+}
+
+@keyframes flicker {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 22px var(--camp-fire-orange)); }
+}
+
+.celebration-title {
+    font-size: 2.2rem;
+    color: var(--camp-fire-orange);
+    text-shadow: 0 0 10px var(--camp-fire-glow);
+    margin-bottom: 16px;
+}
+
+.celebration-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.celebration-quote {
+    font-family: var(--font-hand);
+    font-size: 0.9rem;
+    color: var(--trail-khaki);
+    margin-bottom: 30px;
+}
+
+/* 11. Footer */
+.footer {
+    background-color: var(--color-bg-mud);
+    border-top: 2px dashed var(--titanium-dark);
+    padding: 80px 0 0;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    padding-bottom: 60px;
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+.footer-brand {
+    max-width: 500px;
+}
+
+.footer-brand .logo {
+    margin-bottom: 16px;
+    display: inline-block;
+}
+
+.footer-brand p {
+    color: var(--titanium-gray);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.footer-links-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.col-title {
+    font-family: var(--font-hand);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--titanium-white);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.footer-col a {
+    color: var(--titanium-gray);
+    font-size: 0.88rem;
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+}
+
+.footer-col a:hover {
+    color: var(--camp-fire-orange);
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    border-top: var(--border-rugged);
+    padding: 30px 0;
+}
+
+.footer-bottom-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--titanium-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .footer-bottom-flex {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+.status-gps {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-code);
+    font-weight: 900;
+    color: var(--titanium-gray);
+}
+
+.status-pulse {
+    width: 8px;
+    height: 8px;
+    background-color: var(--camp-fire-orange);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--camp-fire-orange);
+    animation: pulseTemp 1.5s infinite;
+}
+
+@keyframes pulseTemp {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 12px var(--camp-fire-orange); }
+    100% { transform: scale(0.9); opacity: 0.7; }
+}
